@@ -83,20 +83,39 @@
     }
     .masthead-nav a:hover { color: var(--accent); }
 
-    /* Editorial visual gallery & lightbox */
-    .plate-grid {
+    /* Editorial visual figures woven inline through the prose */
+    .inline-plates {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 28px;
-      margin: 24px 0 36px;
+      margin: 24px 0 32px;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
     .plate {
       margin: 0;
-      padding: 0 0 16px;
-      border-top: none;
-      border-bottom: 1px solid var(--rule);
+      padding: 0;
+      border: none;
       display: flex;
       flex-direction: column;
+    }
+    .hero-plate {
+      margin: 0 0 36px;
+      padding: 0 0 18px;
+      border-top: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-plate .plate-frame {
+      aspect-ratio: 21 / 9;
+      background: #141413;
+      padding: 0;
+    }
+    .hero-plate .plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
     }
     .plate-frame {
       background: #ffffff;
@@ -536,10 +555,9 @@
       <a href="#s1">I. Panorama</a>
       <a href="#s2">II. Aprendizaje Motor</a>
       <a href="#s3">III. IA y Robots</a>
-      <a href="#s-visual">IV. Evidencia Visual</a>
-      <a href="#s4">V. Arquitectura</a>
-      <a href="#s5">VI. Prompt</a>
-      <a href="#s6">VII. Corpus (298)</a>
+      <a href="#s4">IV. Arquitectura del Muñeco</a>
+      <a href="#s5">V. Configurador Prompt</a>
+      <a href="#s6">VI. Corpus (298)</a>
     </nav>
   </header>
 
@@ -566,6 +584,16 @@
         <div class="val">Diciembre 2026</div>
       </div>
     </div>
+
+    <figure class="plate hero-plate">
+      <div class="plate-frame" onclick="openLightbox('assets/fig_robot_setup.jpg', 'Sesión real de intervención logopédica pediátrica con el robot social NAO (EBA) — Egido García et al. (2020), Sensors, PMC7697257, CC-BY 4.0.')">
+        <img src="assets/fig_robot_setup.jpg" alt="Sesión real de logopedia infantil con robot social NAO" />
+      </div>
+      <figcaption>
+        <strong>Imagen de apertura · Atención conjunta en terapia del habla asistida por compañero físico.</strong> Escena real en sala de logopedia pediátrica mostrando la tríada niño–terapeuta–robot social (NAO «EBA»). Haz clic en cualquier figura del artículo para inspeccionarla en alta resolución.
+        <span class="plate-meta">Fuente: Egido García et al., Sensors (2020) · PMC7697257 · Licencia CC-BY 4.0</span>
+      </figcaption>
+    </figure>
 
     <section id="s1">
       <h2><span class="sec-num">01</span>Naturaleza del déficit y panorama bibliométrico</h2>
@@ -670,6 +698,26 @@
           <div class="spec-desc">El feedback punitivo o hiper-frecuente deteriora la retención y eleva la ansiedad. En conversación natural, el <em>remodelado conversacional</em> valida el significado primero y devuelve el modelo limpio con prosodia clara sin decir «lo dijiste mal».</div>
         </li>
       </ul>
+
+      <div class="inline-plates">
+        <figure class="plate">
+          <div class="plate-frame" onclick="openLightbox('assets/fig_cas_prosody_ai.png', 'Pipeline de IA (Forced Alignment + DNN) para clasificar disprosodia y acento léxico en CAS — Brain Sciences (2021), PMC8615988, CC-BY 4.0.')">
+            <img src="assets/fig_cas_prosody_ai.png" alt="Diagrama de clasificación automática de disprosodia en CAS con DNN" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>Figura 2 · Evaluación acústica automatizada de disprosodia en CAS.</strong> Pipeline de transcripción fonética, alineamiento forzado por sílaba y red neuronal profunda (DNN) validado para medir errores de acento léxico en niños con CAS.
+            <span class="plate-meta">Fuente: Brain Sciences (2021) · PMC8615988 · Licencia CC-BY 4.0</span>
+          </figcaption>
+        </figure>
+        <div style="display:flex; flex-direction:column; justify-content:center; gap:14px;">
+          <h3 style="margin:0;">Demostraciones clínicas oficiales en video</h3>
+          <p style="font-size:16px; margin:0; color:var(--ink-2);">Para calibrar el ritmo, las pausas y la selección de frases funcionales del muñeco, conviene observar cómo ejecutan el modelado dos de los protocolos con mayor respaldo empírico:</p>
+          <div style="font-family:var(--sans); font-size:13.5px; line-height:1.55; border-left:2px solid var(--accent); padding-left:14px;">
+            <strong>DTTC (Dra. Edythe Strand):</strong> <a href="https://childapraxiatreatment.org/free-online-videos/" target="_blank">Serie de videos clínicos gratuitos en Child Apraxia Treatment</a> (Once Upon a Time Foundation).<br/><br/>
+            <strong>ReST (University of Sydney):</strong> <a href="https://rest.sydney.edu.au/" target="_blank">Portal oficial de Rapid Syllable Transition Treatment</a> (Prof. Patricia McCabe &amp; Dra. Elizabeth Murray).
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="s3">
@@ -686,40 +734,15 @@
           2. Transcriben literalmente errores fonéticos y responden «no te entendí», generando frustración inmediata.
         </aside>
       </div>
-    </section>
 
-    <section id="s-visual">
-      <h2><span class="sec-num">04</span>Evidencia visual, referentes físicos y recursos audiovisuales</h2>
-      <p>Selección de <strong>figuras científicas originales de acceso abierto (CC-BY 4.0)</strong> extraídas de los artículos indexados en Europe PMC, fotografías de referentes físicos (robots sociales y hardware embebido) y demostraciones clínicas/open-source verificadas. Haz clic en cualquier lámina para inspeccionarla en alta resolución.</p>
-
-      <div class="plate-grid">
+      <div class="inline-plates">
         <figure class="plate">
-          <div class="plate-frame" onclick="openLightbox('assets/fig_robot_setup.jpg', 'Sesión real de intervención logopédica pediátrica con el robot social NAO (EBA) — Egido García et al. (2020), Sensors, CC-BY 4.0.')">
-            <img src="assets/fig_robot_setup.jpg" alt="Sesión real de logopedia infantil con robot social NAO" loading="lazy" />
-          </div>
-          <figcaption>
-            <strong>Lámina A · Sesión clínica niño–terapeuta–robot.</strong> Configuración real en sala de logopedia pediátrica mostrando la tríada de atención conjunta con el robot social NAO («EBA»).
-            <span class="plate-meta">Fuente: Egido García et al., Sensors (2020) · PMC7697257 · Licencia CC-BY 4.0</span>
-          </figcaption>
-        </figure>
-
-        <figure class="plate">
-          <div class="plate-frame" onclick="openLightbox('assets/fig_nao_verbal_gains.jpg', 'Fracción de niños con mejora en aspectos verbales: terapia asistida por robot NAO vs. terapia estándar — Di Cara et al. (2025), J. Clin. Med., CC-BY 4.0.')">
+          <div class="plate-frame" onclick="openLightbox('assets/fig_nao_verbal_gains.jpg', 'Fracción de niños con mejora en aspectos verbales: terapia asistida por robot NAO vs. terapia estándar — Di Cara et al. (2025), J. Clin. Med., PMC12156298, CC-BY 4.0.')">
             <img src="assets/fig_nao_verbal_gains.jpg" alt="Gráfico de violín de ganancias verbales con robot NAO vs terapia estándar" loading="lazy" />
           </div>
           <figcaption>
-            <strong>Lámina B · Ganancia verbal asistida por robot vs. estándar.</strong> Comparación empírica de la proporción de niños mínimamente verbales que mejoraron en indicadores verbales (repetición, nominación, producción espontánea) con apoyo robótico frente a rehabilitación convencional.
+            <strong>Figura 3 · Ganancia verbal asistida por robot vs. terapia estándar.</strong> Proporción de niños mínimamente verbales que mejoraron en indicadores de repetición, nominación y producción espontánea con apoyo robótico frente a rehabilitación convencional.
             <span class="plate-meta">Fuente: Di Cara et al., J. Clin. Med. (2025) · PMC12156298 · Licencia CC-BY 4.0</span>
-          </figcaption>
-        </figure>
-
-        <figure class="plate">
-          <div class="plate-frame" onclick="openLightbox('assets/fig_cas_prosody_ai.png', 'Pipeline de IA (Forced Alignment + DNN) para clasificar disprosodia y acento léxico en CAS — Brain Sciences (2021), PMC8615988, CC-BY 4.0.')">
-            <img src="assets/fig_cas_prosody_ai.png" alt="Diagrama de clasificación automática de disprosodia en CAS con DNN" loading="lazy" />
-          </div>
-          <figcaption>
-            <strong>Lámina C · IA acústica para disprosodia en CAS.</strong> Pipeline de transcripción fonética, alineamiento forzado por sílaba y red neuronal profunda (DNN) validado para evaluar errores de acento léxico en niños con Apraxia del Habla Infantil.
-            <span class="plate-meta">Fuente: Brain Sciences (2021) · PMC8615988 · Licencia CC-BY 4.0</span>
           </figcaption>
         </figure>
 
@@ -728,55 +751,15 @@
             <img src="assets/fig_robot_arch.jpg" alt="Arquitectura adaptativa en terapia logopédica asistida por robot" loading="lazy" />
           </div>
           <figcaption>
-            <strong>Lámina D · Arquitectura clínica en bucle cerrado.</strong> Flujo adaptativo donde la fonoaudióloga calibra el nivel de dificultad y los objetivos que ejecuta el agente físico en tiempo real.
+            <strong>Figura 4 · Arquitectura clínica en bucle cerrado.</strong> Esquema adaptativo donde la fonoaudióloga calibra el nivel de dificultad y los objetivos que ejecuta el agente físico durante la sesión.
             <span class="plate-meta">Fuente: Egido García et al., Sensors (2020) · PMC7697257 · Licencia CC-BY 4.0</span>
           </figcaption>
         </figure>
-
-        <figure class="plate">
-          <div class="plate-frame" onclick="openLightbox('assets/nao_robot.jpg', 'Robot humanoide social NAO (Aldebaran) — Referente de escala, postura amigable y contacto visual. Wikimedia Commons, CC BY-SA 4.0.')">
-            <img src="assets/nao_robot.jpg" alt="Robot humanoide social NAO" loading="lazy" />
-          </div>
-          <figcaption>
-            <strong>Lámina E · Referente físico (NAO).</strong> Escala de escritorio (~58 cm), ojos iluminados que señalizan escucha activa y postura sentada no intimidante: tres principios transferibles a un peluche suave con LEDs difusos.
-            <span class="plate-meta">Fuente: Wikimedia Commons (Innorobo 2015) · Licencia CC BY-SA 4.0</span>
-          </figcaption>
-        </figure>
-
-        <figure class="plate">
-          <div class="plate-frame" onclick="openLightbox('assets/rpi_zero2w.jpg', 'Referente de hardware compacto (Raspberry Pi Zero 2 W y microcontroladores) para electrónica segura dentro de un peluche. Wikimedia Commons, CC BY-SA 4.0.')">
-            <img src="assets/rpi_zero2w.jpg" alt="Hardware compacto Raspberry Pi Zero 2 W" loading="lazy" />
-          </div>
-          <figcaption>
-            <strong>Lámina F · Escala de hardware embebible.</strong> Dimensiones reales de placas ultracompactas (Raspberry Pi Zero 2 W / ESP32-S3) que caben en una cápsula interna aislada dentro del torso de un peluche lavable.
-            <span class="plate-meta">Fuente: Wikimedia Commons · Licencia CC BY-SA 4.0</span>
-          </figcaption>
-        </figure>
       </div>
-
-      <h3>Videoteca clínica oficial y repositorios open-source de muñecos con IA</h3>
-      <ul class="spec-list">
-        <li>
-          <div class="spec-term">DTTC · Dra. Edythe Strand<span class="sub">Video clínico oficial (gratuito)</span></div>
-          <div class="spec-desc"><a href="https://childapraxiatreatment.org/free-online-videos/" target="_blank">Child Apraxia Treatment — Serie de videos gratuitos de DTTC</a> (Once Upon a Time Foundation). Demostraciones clínicas reales de modelado temporal, pistas táctiles y selección de palabras funcionales en CAS.</div>
-        </li>
-        <li>
-          <div class="spec-term">ReST · University of Sydney<span class="sub">Manual y videos clínicos</span></div>
-          <div class="spec-desc"><a href="https://rest.sydney.edu.au/" target="_blank">Rapid Syllable Transition Treatment (ReST) — Portal oficial</a> (Prof. Patricia McCabe &amp; Dra. Elizabeth Murray). Videos de sesiones reales entrenando precisión fonémica, acento léxico y fluidez silábica.</div>
-        </li>
-        <li>
-          <div class="spec-term">xiaozhi-esp32 (35.000+ ★)<span class="sub">GitHub · Firmware ESP32-S3</span></div>
-          <div class="spec-desc"><a href="https://github.com/78/xiaozhi-esp32" target="_blank">github.com/78/xiaozhi-esp32</a> — El proyecto open-source más maduro del mundo para construir muñecos y compañeros conversacionales de voz en tiempo real sobre ESP32-S3 con soporte MCP y VAD configurable.</div>
-        </li>
-        <li>
-          <div class="spec-term">ElatoAI (2.100+ ★)<span class="sub">GitHub · AI Plush Toys</span></div>
-          <div class="spec-desc"><a href="https://github.com/akdeb/ElatoAI" target="_blank">github.com/akdeb/ElatoAI</a> — Arquitectura open-source específicamente diseñada para incrustar voz conversacional en tiempo real (WebSockets + Arduino ESP32) dentro de peluches y juguetes de compañía.</div>
-        </li>
-      </ul>
     </section>
 
     <section id="s4">
-      <h2><span class="sec-num">05</span>Especificación clínica y técnica del muñeco conversacional</h2>
+      <h2><span class="sec-num">04</span>Especificación clínica y técnica del muñeco conversacional</h2>
       <p>Para superar simultáneamente el problema del ASR infantil y el corte prematuro de turnos, la arquitectura propuesta combina <strong>modelos multimodales nativos de audio</strong> (Gemini Live API) con <strong>anclaje físico de contexto mediante etiquetas NFC</strong> incrustadas en juguetes o tarjetas.</p>
 
       <figure class="full-width">
@@ -819,8 +802,30 @@
           <path d="M 799 114 L 799 152 L 88 152 L 88 118" fill="none" stroke="#9A3412" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
           <text x="445" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#9A3412">Reparación lúdica sin castigo si el audio es ininteligible («mis orejitas de algodón se enredaron»)</text>
         </svg>
-        <figcaption><strong>Figura 2.</strong> Bucle conversacional de paciencia motora. La inyección de contexto físico vía NFC reduce drásticamente el error de reconocimiento en habla apráxica, permitiendo devolver un remodelado conversacional (<em>recasting</em>) preciso en cada turno.</figcaption>
+        <figcaption><strong>Figura 5.</strong> Bucle conversacional de paciencia motora. La inyección de contexto físico vía NFC reduce drásticamente el error de reconocimiento en habla apráxica, permitiendo devolver un remodelado conversacional (<em>recasting</em>) preciso en cada turno.</figcaption>
       </figure>
+
+      <div class="inline-plates">
+        <figure class="plate">
+          <div class="plate-frame" onclick="openLightbox('assets/nao_robot.jpg', 'Robot humanoide social NAO (Aldebaran) — Referente de escala, postura amigable y contacto visual. Wikimedia Commons, CC BY-SA 4.0.')">
+            <img src="assets/nao_robot.jpg" alt="Robot humanoide social NAO" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>Figura 6 · Referente físico y señales de escucha (NAO).</strong> Escala de escritorio (~58 cm), ojos iluminados que señalizan escucha activa y postura sentada no intimidante: tres principios transferibles a un peluche suave con LEDs difusos en las mejillas.
+            <span class="plate-meta">Fuente: Wikimedia Commons (Innorobo 2015) · Licencia CC BY-SA 4.0</span>
+          </figcaption>
+        </figure>
+
+        <figure class="plate">
+          <div class="plate-frame" onclick="openLightbox('assets/rpi_zero2w.jpg', 'Referente de hardware compacto (Raspberry Pi Zero 2 W y microcontroladores) para electrónica segura dentro de un peluche. Wikimedia Commons, CC BY-SA 4.0.')">
+            <img src="assets/rpi_zero2w.jpg" alt="Hardware compacto Raspberry Pi Zero 2 W" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>Figura 7 · Escala de hardware embebible.</strong> Dimensiones reales de placas ultracompactas (Raspberry Pi Zero 2 W / ESP32-S3) que caben en una cápsula aislada dentro del torso de un peluche lavable. Repositorios open-source base: <a href="https://github.com/78/xiaozhi-esp32" target="_blank">xiaozhi-esp32 (35k ★)</a> y <a href="https://github.com/akdeb/ElatoAI" target="_blank">ElatoAI (2.1k ★)</a>.
+            <span class="plate-meta">Fuente: Wikimedia Commons · Licencia CC BY-SA 4.0</span>
+          </figcaption>
+        </figure>
+      </div>
 
       <h3>Hoja de ruta de construcción en tres niveles</h3>
       <ul class="spec-list">
@@ -864,7 +869,7 @@
     </section>
 
     <section id="s5">
-      <h2><span class="sec-num">06</span>Configurador interactivo del System Prompt clínico</h2>
+      <h2><span class="sec-num">05</span>Configurador interactivo del System Prompt clínico</h2>
       <p>Ajusta el perfil de la niña y las palabras objetivo indicadas por su fonoaudióloga para generar el <em>system prompt</em> calibrado para Gemini Live API o cualquier modelo conversacional de audio.</p>
 
       <div class="lab-panel">
@@ -904,7 +909,7 @@
     </section>
 
     <section id="s6">
-      <h2><span class="sec-num">07</span>Explorador del corpus bibliográfico (298 estudios)</h2>
+      <h2><span class="sec-num">06</span>Explorador del corpus bibliográfico (298 estudios)</h2>
       <div class="bib-controls">
         <div class="tab-strip" id="catTabs">
           <button class="tab-btn active" onclick="setCat('ALL', this)">Todos (298)</button>
