@@ -879,18 +879,52 @@
         </figure>
       </div>
 
-      <h3>Referentes open-source impresos en 3D y de peluche con IA que podemos fabricar</h3>
+      <h3>Estudio de caso fabricable en 3D: Coglet (Kickstarter / Will Cogley)</h3>
+      <p><strong>Coglet</strong> (<a href="https://github.com/will-cogley/Coglet" target="_blank">will-cogley/Coglet</a> · variante con voz LLM: <a href="https://github.com/AF360/CogletVoiceAssistedLLMRobot" target="_blank">CogletVoiceAssistedLLMRobot</a>) demuestra cómo imprimir en 3D un compañero expresivo sin pantallas planas: combina 9 micro-servos para ojos, párpados, orejas y boca con una placa dual <strong>ESP32-S3 + RP2040</strong>. Sus archivos STL son abiertos y pueden recubrirse con una funda textil suave para uso infantil.</p>
       <div class="inline-plates">
         <figure class="plate">
-          <div class="plate-frame" onclick="openLightbox('assets/robot_coglet_real.jpg', 'Coglet (Will Cogley / NMRobotics) — Robot compañero de escritorio impreso en 3D con 9 grados de libertad (ojos, párpados, orejas y boca animatrónicos) sobre ESP32-S3 y RP2040.')">
-            <img src="assets/robot_coglet_real.jpg" alt="Coglet robot compañero impreso en 3D con ojos y orejas animatrónicos" loading="lazy" />
+          <div class="plate-frame" onclick="openLightbox('assets/robot_coglet_real.jpg', 'Coglet ensamblado (Will Cogley / NMRobotics) — Robot compañero de escritorio impreso en 3D con ojos, párpados, orejas y boca animatrónicos.')">
+            <img src="assets/robot_coglet_real.jpg" alt="Coglet robot compañero impreso en 3D ensamblado" loading="lazy" />
           </div>
           <figcaption>
-            <strong>Figura 9 · Coglet (Kickstarter / Open-Source 3D-printed).</strong> Creado por Will Cogley: 9 micro-servos para ojos, párpados, orejas y boca física sobre placa ESP32-S3 + RP2040. Repositorio: <a href="https://github.com/will-cogley/Coglet" target="_blank">will-cogley/Coglet</a> y variante con voz LLM <a href="https://github.com/AF360/CogletVoiceAssistedLLMRobot" target="_blank">CogletVoiceAssistedLLMRobot</a>.
-            <span class="plate-meta">Fuente: NMRobotics / Will Cogley · Imprimible en 3D (MakerWorld / GitHub)</span>
+            <strong>Figura 9A · Coglet ensamblado.</strong> Carcasa impresa en 3D con estética amigable y proporciones compactas de escritorio (inspirado en WALL-E y Baymax).
+            <span class="plate-meta">Fuente: NMRobotics / Will Cogley</span>
           </figcaption>
         </figure>
 
+        <figure class="plate">
+          <div class="plate-frame" onclick="openLightbox('assets/coglet_eyes_mech.jpg', 'Mecanismo ocular animatrónico impreso en 3D de Will Cogley / Coglet con micro-servos para mirada y párpados expresivos.')">
+            <img src="assets/coglet_eyes_mech.jpg" alt="Mecanismo interno impreso en 3D de ojos y párpados animatrónicos de Coglet" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>Figura 9B · Mecanismo ocular impreso en 3D.</strong> Conjunto modular de globos oculares y párpados accionados por micro-servos que permite contacto visual real durante los turnos conversacionales.
+            <span class="plate-meta">Fuente: NMRobotics / Will Cogley</span>
+          </figcaption>
+        </figure>
+
+        <figure class="plate">
+          <div class="plate-frame" onclick="openLightbox('assets/coglet_mouth_mech.jpg', 'Prototipo de ojos y boca animatrónica impresa en 3D en banco de pruebas — base para sincronización labial (lip-sync) durante el modelado fonoaudiológico.')">
+            <img src="assets/coglet_mouth_mech.jpg" alt="Mecanismo de ojos y boca animatrónica impresa en 3D" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>Figura 9C · Integración ojos + boca animatrónica.</strong> Módulo frontal en banco maker: clave para explorar pistas visuales de apertura bucal sincronizadas con el ritmo prosódico en CAS.
+            <span class="plate-meta">Fuente: NMRobotics / Will Cogley</span>
+          </figcaption>
+        </figure>
+
+        <figure class="plate">
+          <div class="plate-frame" onclick="openLightbox('assets/coglet_board.jpg', 'Placa CogNog v2.0 de Coglet con módulo Espressif ESP32-S3-WROOM-1, microcontrolador auxiliar, cabeceras para 9 servos, USB-C y bus de cámara/audio.')">
+            <img src="assets/coglet_board.jpg" alt="Placa electrónica CogNog v2.0 con ESP32-S3 para Coglet" loading="lazy" />
+          </div>
+          <figcaption>
+            <strong>Figura 9D · Electrónica CogNog v2.0 (ESP32-S3).</strong> Placa de control dedicada con <code>ESP32-S3-WROOM-1</code>, puertos para los micro-servos, USB-C y expansión de audio/visión para conectar con Gemini Live API.
+            <span class="plate-meta">Fuente: NMRobotics / Will Cogley</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3>Otros referentes open-source (peluche tejido, escritorio y 3D-printed)</h3>
+      <div class="inline-plates">
         <figure class="plate">
           <div class="plate-frame" onclick="openLightbox('assets/robot_blossom.jpg', 'Blossom Robot (Cornell University + Google Creative Lab) — Robot social open-source con exterior tejido a mano suave tipo peluche y mecánica flexible con tendones para niños.')">
             <img src="assets/robot_blossom.jpg" alt="Blossom robot social con funda tejida suave tipo peluche" loading="lazy" />
