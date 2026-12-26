@@ -83,6 +83,201 @@
       font-size: 13px;
     }
     .masthead-nav a:hover { color: var(--accent); }
+    .masthead-nav a.active-sec {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 8px 12px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .back-top.visible { opacity: 0.9; pointer-events: auto; }
+    .back-top:hover { background: var(--accent); }
+
+    /* Editorial audio summary strip */
+    .audio-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--accent);
+      padding: 12px 18px;
+      margin: 0 0 28px;
+      font-family: var(--sans);
+    }
+    .audio-strip-meta {
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .audio-strip-meta span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .audio-strip audio {
+      height: 34px;
+      max-width: 340px;
+      width: 100%;
+    }
+
+    /* Interactive NFC Conversation Simulator */
+    .sim-box {
+      background: var(--paper-alt);
+      border: 1px solid var(--rule-strong);
+      padding: 20px 22px;
+      margin: 22px 0 32px;
+      font-family: var(--sans);
+    }
+    .nfc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .nfc-card-btn {
+      background: #ffffff;
+      border: 1px solid var(--rule-strong);
+      padding: 8px 14px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nfc-card-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .sim-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .sim-col {
+      background: #ffffff;
+      border: 1px solid var(--rule-strong);
+      padding: 16px 18px;
+    }
+    .sim-col.bad { border-top: 3px solid #991B1B; }
+    .sim-col.good { border-top: 3px solid #2F6F5E; }
+    .sim-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .sim-col.bad .sim-tag { color: #991B1B; }
+    .sim-col.good .sim-tag { color: #2F6F5E; }
+    .sim-quote {
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--ink);
+      margin: 8px 0 12px;
+      line-height: 1.45;
+    }
+    .sim-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* BOM Cost Calculator */
+    .bom-box {
+      background: #ffffff;
+      border: 1px solid var(--rule-strong);
+      padding: 18px 20px;
+      margin: 22px 0 32px;
+      font-family: var(--sans);
+    }
+    .bom-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+    }
+    .bom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .bom-table td, .bom-table th {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+    }
+    .bom-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .btn-ghost {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media print {
+      .masthead, .read-progress, .back-top, .lab-panel, .sim-box, .export-bar, .net-toolbar, .bib-search, .tab-strip { display: none !important; }
+      body { background: #fff; font-size: 11pt; }
+      .page { padding: 0; }
+      .chart-card, .plate { break-inside: avoid; }
+    }
 
     /* Editorial visual figures woven inline through the prose */
     .inline-plates {
@@ -789,6 +984,8 @@
   </style>
 </head>
 <body>
+  <div class="read-progress" id="readProgress"></div>
+  <button class="back-top" id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Inicio</button>
   <header class="masthead">
     <div>Revisión Bibliométrica &amp; Diseño Clínico-Tecnológico</div>
     <nav class="masthead-nav">
@@ -825,6 +1022,14 @@
         <div class="label">Actualización</div>
         <div class="val">Diciembre 2026</div>
       </div>
+    </div>
+
+    <div class="audio-strip">
+      <div class="audio-strip-meta">
+        <span>Resumen Ejecutivo en Audio · Edge TTS (es-CL-LorenzoNeural)</span>
+        Escucha la síntesis de la monografía y la propuesta del muñeco IA (50 seg)
+      </div>
+      <audio controls preload="none" src="assets/audio/resumen_ejecutivo.mp3"></audio>
     </div>
 
     <figure class="plate hero-plate">
@@ -1203,6 +1408,49 @@
         </li>
       </ul>
 
+      <h3>Simulador interactivo de conversación con tarjetas NFC y voz real (Edge TTS)</h3>
+      <div class="sim-box">
+        <div style="font-size:13.5px; color:var(--ink-2);">Selecciona una <strong>tarjeta NFC</strong> que la niña acerca al pecho del muñeco y escucha el contraste entre un asistente convencional y el muñeco IA calibrado (<code>es-CL-CatalinaNeural</code>, ritmo 0.9x, <em>conversational recasting</em>):</div>
+        <div class="nfc-row" id="nfcCards">
+          <button class="nfc-card-btn active" onclick="selectNfc('agua', this)">Tarjeta NFC: AGUA</button>
+          <button class="nfc-card-btn" onclick="selectNfc('pelota', this)">Tarjeta NFC: PELOTA</button>
+          <button class="nfc-card-btn" onclick="selectNfc('gato', this)">Tarjeta NFC: GATO</button>
+          <button class="nfc-card-btn" onclick="selectNfc('pan', this)">Tarjeta NFC: PAN</button>
+        </div>
+        <div id="nfcAttempt" style="font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:12px;"></div>
+        <div class="sim-compare">
+          <div class="sim-col bad">
+            <div class="sim-tag">Asistente genérico (VAD 0.8 s · Sin contexto)</div>
+            <div class="sim-quote" id="simBadText">«Lo siento, no entendí lo que dijiste. Por favor, repítelo más claro.»</div>
+            <div class="sim-note">Corta durante el <em>Pause Marker</em>, exige repetición punitiva y dispara ansiedad comunicativa.</div>
+            <audio id="simBadAudio" controls preload="none" src="assets/audio/generico_error.mp3" style="width:100%; height:34px;"></audio>
+          </div>
+          <div class="sim-col good">
+            <div class="sim-tag">Muñeco IA Lumi (VAD 4.0 s + Contexto NFC + Recasting)</div>
+            <div class="sim-quote" id="simGoodText"></div>
+            <div class="sim-note" id="simGoodNote"></div>
+            <audio id="simGoodAudio" controls preload="none" src="assets/audio/lumi_agua.mp3" style="width:100%; height:34px;"></audio>
+          </div>
+        </div>
+      </div>
+
+      <h3>Calculadora interactiva de presupuesto (BOM en USD / CLP)</h3>
+      <div class="bom-box">
+        <div class="bom-tabs">
+          <button class="cluster-chip active" onclick="loadBom('mvp', this)">Nivel 1 · MVP Peluche Bluetooth</button>
+          <button class="cluster-chip" onclick="loadBom('esp32', this)">Nivel 2 · Muñeco ESP32-S3 + NFC</button>
+          <button class="cluster-chip" onclick="loadBom('coglet', this)">Nivel 3 · Coglet 3D-Printed Animatrónico</button>
+        </div>
+        <table class="bom-table">
+          <thead><tr><th style="width:36px;">Usar</th><th>Componente</th><th style="width:100px;">USD aprox.</th><th style="width:115px;">CLP aprox.</th></tr></thead>
+          <tbody id="bomBody"></tbody>
+        </table>
+        <div class="bom-total">
+          <span id="bomMeta">Dificultad y tiempo estimado</span>
+          <span id="bomSum">Total: USD $0 · CLP $0</span>
+        </div>
+      </div>
+
       <h3>Cinco rutinas lúdicas para estimular el discurso conectado</h3>
       <ul class="spec-list">
         <li>
@@ -1514,6 +1762,11 @@
             <option value="cit">Orden: Más citados</option>
             <option value="yr">Orden: Más recientes</option>
           </select>
+          <div class="export-bar">
+            <button class="btn-ghost" onclick="exportFilteredBibtex()">Exportar .BIB</button>
+            <button class="btn-ghost" onclick="exportFilteredCsv()">Exportar .CSV</button>
+            <button class="btn-ghost" onclick="window.print()">Imprimir / PDF</button>
+          </div>
         </div>
       </div>
       <div id="countInfo" style="font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:10px;"></div>
@@ -2166,7 +2419,7 @@
       return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
-    function renderTable() {
+    function getFilteredPapers() {
       const q = (document.getElementById('qInput').value || '').toLowerCase().trim();
       const sortBy = document.getElementById('sortSel').value;
       let filtered = PAPERS.filter(p => {
@@ -2175,6 +2428,11 @@
         return (p.t + ' ' + p.a + ' ' + p.j + ' ' + p.y + ' ' + p.cat).toLowerCase().includes(q);
       });
       filtered.sort((a, b) => sortBy === 'yr' ? (b.y - a.y || b.c - a.c) : (b.c - a.c || b.y - a.y));
+      return filtered;
+    }
+
+    function renderTable() {
+      const filtered = getFilteredPapers();
 
       document.getElementById('countInfo').textContent = `Mostrando ${Math.min(filtered.length, 250)} de ${filtered.length} registros coincidentes (corpus total: ${PAPERS.length}).`;
       document.getElementById('papersBody').innerHTML = filtered.slice(0, 250).map(p => `
@@ -2233,7 +2491,163 @@ REGLAS CLÍNICAS DE INTERACCIÓN:
       });
     }
 
+    // --- NFC Conversation Simulator ---
+    const NFC_SCENARIOS = {
+      agua: {
+        attempt: '[AUDIO NIÑA]: "tie-ro... a-va"  |  [ETIQUETA DETECTADA]: [CONTEXTO_NFC: AGUA]',
+        good: '«¡Sí, quieres agua! ¡Qué rica el agua fresquita! ¿Le damos agua al gatito o tomas tú primero?»',
+        note: 'Valida la intención, devuelve el modelo acústico "agua" dos veces con prosodia clara (~0.9x) y cierra con elección simple.',
+        audio: 'assets/audio/lumi_agua.mp3'
+      },
+      pelota: {
+        attempt: '[AUDIO NIÑA]: "pe... o-ta"  |  [ETIQUETA DETECTADA]: [CONTEXTO_NFC: PELOTA]',
+        good: '«¡Oh, trajiste la pelota! ¡Vamos a lanzar la pelota muy alto! ¿La tiramos suave o rápido?»',
+        note: 'Respeta la pausa interna sin interrumpir, modela la palabra completa "pelota" e invita a un turno motor con contraste prosódico.',
+        audio: 'assets/audio/lumi_pelota.mp3'
+      },
+      gato: {
+        attempt: '[AUDIO NIÑA]: "ta-to... miau"  |  [ETIQUETA DETECTADA]: [CONTEXTO_NFC: GATO]',
+        good: '«¡Mira, es el gato! ¡El gato suave dice miau! ¿El gato tiene hambre o tiene sueño?»',
+        note: 'Recasting natural sobre sustitución consonántica (/g/→/t/) sin corregir punitivamente; expande hacia frase de 2–3 palabras.',
+        audio: 'assets/audio/lumi_gato.mp3'
+      },
+      pan: {
+        attempt: '[AUDIO NIÑA]: "da-me pa"  |  [ETIQUETA DETECTADA]: [CONTEXTO_NFC: PAN]',
+        good: '«¡Qué rico, quieres pan! ¡Preparemos un pan calientito juntos! ¿Le ponemos queso o palta?»',
+        note: 'Refuerza la petición funcional en juego de cocina y ofrece dos opciones concretas para sostener el diálogo.',
+        audio: 'assets/audio/lumi_pan.mp3'
+      }
+    };
+
+    function selectNfc(key, btn) {
+      document.querySelectorAll('.nfc-card-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const sc = NFC_SCENARIOS[key];
+      document.getElementById('nfcAttempt').textContent = sc.attempt;
+      document.getElementById('simGoodText').textContent = sc.good;
+      document.getElementById('simGoodNote').textContent = sc.note;
+      const au = document.getElementById('simGoodAudio');
+      au.src = sc.audio;
+      au.load();
+    }
+
+    // --- BOM Cost Calculator (USD -> CLP ~ 950) ---
+    const BOM_PROFILES = {
+      mvp: {
+        meta: 'Dificultad: Baja (sin soldadura) · Armado: 1 tarde',
+        items: [
+          ['Peluche suave lavable con bolsillo interno', 15, true],
+          ['Mini parlante Bluetooth con micrófono integrado', 12, true],
+          ['Tarjetas impresas plastificadas (15 unidades)', 3, true],
+          ['Celular/PC existente corriendo Gemini Live API', 0, true]
+        ]
+      },
+      esp32: {
+        meta: 'Dificultad: Media (electrónica básica) · Armado: 1 fin de semana',
+        items: [
+          ['Placa ESP32-S3 (16MB Flash / 8MB PSRAM) o RPi Zero 2 W', 14, true],
+          ['Micrófono digital MEMS INMP441 + Amplificador MAX98357A', 7, true],
+          ['Parlante compacto 3W 4Ω + cápsula protectora', 4, true],
+          ['Lector NFC PN532 + 20 stickers NFC para juguetes', 9, true],
+          ['Batería LiPo 1500mAh + módulo carga USB-C protegido + LEDs', 8, true],
+          ['Peluche lavable o funda tejida tipo Blossom', 14, true]
+        ]
+      },
+      coglet: {
+        meta: 'Dificultad: Media-Alta (impresión 3D + 9 servos) · Armado: 2 fines de semana',
+        items: [
+          ['Filamento PLA (carcasa + mecanismos oculares/orejas 3D)', 12, true],
+          ['9 micro-servos SG90 / MG90S para ojos, párpados, orejas y boca', 22, true],
+          ['Placa ESP32-S3 + RP2040 (o placa CogNog)', 25, true],
+          ['Audio I2S (INMP441 + MAX98357A + parlante 3W)', 11, true],
+          ['Lector NFC PN532 + 20 stickers NFC (opcional)', 9, true],
+          ['Fuente 5V / Batería LiPo + tornillería M2/M3', 10, true]
+        ]
+      }
+    };
+    let activeBomKey = 'mvp';
+
+    function loadBom(key, btn) {
+      activeBomKey = key;
+      document.querySelectorAll('.bom-tabs .cluster-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const prof = BOM_PROFILES[key];
+      document.getElementById('bomMeta').textContent = prof.meta;
+      document.getElementById('bomBody').innerHTML = prof.items.map((it, idx) => `
+        <tr>
+          <td><input type="checkbox" ${it[2] ? 'checked' : ''} onchange="toggleBomItem(${idx}, this.checked)"/></td>
+          <td>${esc(it[0])}</td>
+          <td style="font-family:var(--mono);">$${it[1]}</td>
+          <td style="font-family:var(--mono); color:var(--muted);">$${(it[1]*950).toLocaleString('es-CL')}</td>
+        </tr>
+      `).join('');
+      calcBom();
+    }
+
+    function toggleBomItem(idx, checked) {
+      BOM_PROFILES[activeBomKey].items[idx][2] = checked;
+      calcBom();
+    }
+
+    function calcBom() {
+      const usd = BOM_PROFILES[activeBomKey].items.reduce((acc, it) => acc + (it[2] ? it[1] : 0), 0);
+      document.getElementById('bomSum').textContent = `Total estimado: USD $${usd} · CLP $${(usd*950).toLocaleString('es-CL')}`;
+    }
+
+    // --- BibTeX & CSV Export of currently filtered corpus ---
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function exportFilteredBibtex() {
+      const rows = getFilteredPapers();
+      const bib = rows.map((p, i) => {
+        const firstAuth = (p.a.split(',')[0] || 'anon').trim().split(' ').slice(-1)[0].replace(/[^a-zA-Z0-9]/g, '') || 'ref';
+        const key = `${firstAuth}${p.y || 'nd'}_${i+1}`;
+        const doi = p.u && p.u.includes('doi.org/') ? p.u.split('doi.org/')[1] : '';
+        return `@article{${key},\n  title = {${p.t}},\n  author = {${p.a}},\n  journal = {${p.j}},\n  year = {${p.y || ''}},\n  doi = {${doi}},\n  url = {${p.u}}\n}`;
+      }).join('\n\n');
+      downloadFile(bib, 'apraxia_habla_infantil_corpus.bib', 'application/x-bibtex;charset=utf-8');
+    }
+
+    function exportFilteredCsv() {
+      const rows = getFilteredPapers();
+      const q = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+      const lines = [['Citations','Year','Title','Authors','Journal','Category','URL','OpenAccess'].join(',')];
+      rows.forEach(p => lines.push([p.c, p.y, q(p.t), q(p.a), q(p.j), q(p.cat), q(p.u), q(p.oa)].join(',')));
+      downloadFile('\ufeff' + lines.join('\n'), 'apraxia_habla_infantil_corpus.csv', 'text/csv;charset=utf-8');
+    }
+
+    // --- Scroll Progress & Scroll-Spy ---
+    function initScrollHelpers() {
+      const bar = document.getElementById('readProgress');
+      const topBtn = document.getElementById('backTopBtn');
+      const links = Array.from(document.querySelectorAll('.masthead-nav a'));
+      const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      window.addEventListener('scroll', () => {
+        const sc = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + '%';
+        topBtn.classList.toggle('visible', sc > 450);
+
+        let cur = secs[0];
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= 110) cur = s;
+        }
+        links.forEach(a => a.classList.toggle('active-sec', cur && a.getAttribute('href') === '#' + cur.id));
+      }, { passive: true });
+    }
+
     buildPrompt();
+    selectNfc('agua', document.querySelector('.nfc-card-btn'));
+    loadBom('mvp', document.querySelector('.bom-tabs .cluster-chip'));
+    initScrollHelpers();
     initAuthorNetwork();
     renderTable();
   </script>
